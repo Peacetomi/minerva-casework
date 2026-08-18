@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useReducer, useRef, useState } from 'react';
-import type { CasePatch, CaseRecord } from '../domain/case';
+import type { CasePatch } from '../domain/case';
 import { listCases, updateCase } from '../services/caseService';
 import { optimisticInitial, optimisticReducer, selectOptimisticRecords } from '../state/optimisticReducer';
 export function useCaseCollection() { const [state, dispatch] = useReducer(optimisticReducer, optimisticInitial); const [loading, setLoading] = useState(true); const [error, setError] = useState<string | null>(null); const requestRef = useRef(0); const refresh = useCallback(async () => { const request = ++requestRef.current; setLoading(true); setError(null); try {

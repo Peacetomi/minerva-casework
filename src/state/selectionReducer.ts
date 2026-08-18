@@ -18,7 +18,11 @@ export const initialSelection: SelectionState = { ids: new Set(), anchorId: null
 export function selectionReducer(state: SelectionState, action: SelectionAction): SelectionState { switch (action.type) {
     case 'toggle': {
         const ids = new Set(state.ids);
-        ids.has(action.id) ? ids.delete(action.id) : ids.add(action.id);
+        if (ids.has(action.id)) {
+    ids.delete(action.id);
+} else {
+    ids.add(action.id);
+}
         return { ids, anchorId: action.id };
     }
     case 'set': return { ids: new Set(action.ids), anchorId: null };
